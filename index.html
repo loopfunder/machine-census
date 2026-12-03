@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Census — Small Turing Machine Classification</title>
+  <link rel="stylesheet" href="./src/desk-kit.css">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Work-Unit Compute Census</p>
+          <h1>Machine Census</h1>
+          <p class="lead">Classify small 2-symbol Turing machines across a fixed canonical index space with deterministic sound deciders and an explicit public register of undecided machines.</p>
+          <p class="credit-pitch">Your computer does the work; your agent only starts it. Your name on the block of the search you ran.</p>
+        </div>
+        <div class="hero-actions">
+          <a id="board-link" class="btn btn-primary" href="https://loopfunder.com/help-build/machine-census" rel="noopener">Add a block with your own agent</a>
+          <button id="btn-replay" class="btn btn-secondary" type="button">Replay</button>
+          <a class="btn btn-secondary" href="?replay=1">Replay link</a>
+        </div>
+      </div>
+      <div class="start-strip">
+        <span class="muted">One-line worker start:</span>
+        <pre class="code-line">node tools/worker/run.mjs desk/items/m004.json --agreement</pre>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="Census totals">
+      <div class="stat-card">
+        <div class="stat-label">Machines classified</div>
+        <div id="stat-machines" class="stat-value">0</div>
+        <div id="stat-space" class="stat-sub">loading</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Verified blocks</div>
+        <div id="stat-blocks" class="stat-value">0 / 283</div>
+        <div class="stat-sub">blind agreement (2 runs)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Proven halting</div>
+        <div id="stat-halted" class="stat-value">0</div>
+        <div class="stat-sub">exact step and mark records</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Explicit undecided</div>
+        <div id="stat-undecided" class="stat-value">0</div>
+        <div class="stat-sub">bound never proves non-halting</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Compute contributed</div>
+        <div id="stat-core" class="stat-value">0 core-h</div>
+        <div class="stat-sub">deterministic CPU worker</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="landmarks-heading">
+      <h2 id="landmarks-heading">Known Halting Records and Frontier Progress</h2>
+      <div id="landmarks-grid" class="landmarks-grid"></div>
+    </section>
+
+    <section id="activity-strip" class="panel" aria-labelledby="activity-heading" aria-live="polite">
+      <div class="toolbar">
+        <h2 id="activity-heading">Happening now</h2>
+        <div class="toolbar-controls">
+          <span id="presence-count" class="muted">0 people here</span>
+          <button id="presence-toggle" class="btn btn-small" type="button" aria-pressed="true">Hide visitors</button>
+        </div>
+      </div>
+      <ul id="activity-list" class="activity-list"></ul>
+    </section>
+
+    <section id="map-section" class="panel map-stage" aria-labelledby="map-heading">
+      <div class="toolbar">
+        <h2 id="map-heading">Search Space Map</h2>
+        <div class="toolbar-controls">
+          <label for="filter-tier" class="muted">Tier</label>
+          <select id="filter-tier">
+            <option value="all">All tiers</option>
+            <option value="starter">Starter (5 core-min · 1 pt)</option>
+            <option value="standard">Standard (1 core-hr · 12 pts)</option>
+            <option value="showcase">Showcase (8 core-hr · 96 pts)</option>
+          </select>
+          <label for="filter-status" class="muted">Status</label>
+          <select id="filter-status">
+            <option value="all">All blocks</option>
+            <option value="accepted">Accepted</option>
+            <option value="open">Open</option>
+            <option value="live">In flight</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="replay-panel" class="replay-panel" hidden>
+        <button id="replay-play" class="btn btn-small btn-primary" type="button">Play</button>
+        <input id="replay-scrub" type="range" min="0" max="1" value="0" aria-label="Replay timeline position">
+        <select id="replay-speed" aria-label="Replay speed">
+          <option value="1">1x</option>
+          <option value="4">4x</option>
+          <option value="16">16x</option>
+        </select>
+        <span id="replay-status" class="muted">Step 0 / 0</span>
+        <button id="replay-back" class="btn btn-small" type="button">Back to live</button>
+      </div>
+
+      <div id="census-map">Loading census map...</div>
+      <div id="presence-layer" class="presence-layer" aria-hidden="true"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Block and Machine Inspector</h2>
+      <div id="detail-panel">Select any block on the map or any undecided row below to inspect its tape trace and transition table.</div>
+    </section>
+
+    <section class="panel" aria-labelledby="undecided-heading">
+      <h2 id="undecided-heading">Public Undecided Register</h2>
+      <p id="undecided-note" class="muted">Loading undecided rows...</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Block</th>
+              <th>Space</th>
+              <th>Canonical Index</th>
+              <th>Transition Code</th>
+              <th>Span at Bound</th>
+              <th>Trace</th>
+            </tr>
+          </thead>
+          <tbody id="undecided-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="deciders-heading">
+      <h2 id="deciders-heading">Five Documented Sound Deciders</h2>
+      <p class="muted">No machine is ever marked non-halting just because it reached the step limit. Every non-halting classification comes from one of these five sound proofs, and every remaining machine is published in the undecided register.</p>
+      <div class="decider-grid">
+        <article class="decider-card">
+          <h3>1. no-halt-reachable</h3>
+          <p class="muted">Monotone closure of reachable states and writable symbols from state A on an all-zero tape. If no reachable pair transitions to halt, the machine cannot halt.</p>
+        </article>
+        <article class="decider-card">
+          <h3>2. cycler</h3>
+          <p class="muted">Exact repetition of state, relative head position, and full tape contents inside the visited bounding box with zero hash collisions.</p>
+        </article>
+        <article class="decider-card">
+          <h3>3. translated-cycler</h3>
+          <p class="muted">Exact shifted-window tape match between two same-state strict tape-extent records, proving infinite periodic drift into blank tape.</p>
+        </article>
+        <article class="decider-card">
+          <h3>4. backward-unhalting</h3>
+          <p class="muted">Complete finite-depth backward predecessor search from every halting transition. If every branch dies without matching initial blank state A, halting is unreachable.</p>
+        </article>
+        <article class="decider-card">
+          <h3>5. tape-invariant</h3>
+          <p class="muted">1-neighbor abstract closed tape language over state, local triple, and outer symbol sets. If the reachable abstract closure contains no halt transition, concrete runs never halt.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Code: <a href="./LICENSE">Apache-2.0</a> · Verified results: <a href="./LICENSE-RESULTS">CC BY 4.0</a> · <a href="./NOTICE">Notice</a></span>
+      <span>Static site · No external dependencies · Deterministic Node 22 worker</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

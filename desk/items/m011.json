@@ -1,0 +1,41 @@
+{
+  "item_id": "m011",
+  "title": "TM(4,2) census block 9 of 11 ((B,0)=1LC..0RC)",
+  "brief": "Run the deterministic worker on canonical TM(4,2) machine indices [220077835, 251314689) (31236854 machines, (B,0)=1LC..0RC, step bound 4096). Your computer classifies every machine with the five documented sound deciders and lists undecided rows explicitly; your agent only starts the worker and submits the resulting file.",
+  "acceptance": "Submit units/m011.json produced by node tools/worker/run.mjs desk/items/m011.json --agreement. Passes Layer 1 schema, witness re-simulation, and digest verification, Layer 2 deterministic spot check on 64 slices within 15 seconds, and Layer 3 blind agreement (2 independent matching runs).",
+  "points": 1,
+  "slot_path": "units/m011.json",
+  "check_kind": "auto",
+  "spec": {
+    "range": {
+      "states": 4,
+      "symbols": 2,
+      "start_index": "220077835",
+      "end_index": "251314689",
+      "max_steps": 4096
+    },
+    "slice_count": 64,
+    "spot_check_slices": 1,
+    "band_index": 9,
+    "band_total": 11,
+    "sector_label": "(B,0)=1LC..0RC",
+    "is_frontier": false
+  },
+  "detail": {
+    "summary": "Classifies 31,236,854 canonical 4-state 2-symbol machines across (B,0)=1LC..0RC to complete the full 313,788,397-machine TM(4,2) verification census and collect every undecided row.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "About 5 core-minutes on CPU across 64 deterministic slices (31236854 machines)."
+    },
+    "preview": "thumbs/slot-m011.svg",
+    "needs": [
+      "Deterministic classification of 31236854 TM(4,2) machines",
+      "Exact counts for halted, five sound non-halting deciders, and undecided",
+      "Verified best_halting and best_marks witnesses inside the unit index range",
+      "Explicit ascending undecided_sample rows plus 64 packed slice digests"
+    ]
+  },
+  "agree": 2
+}

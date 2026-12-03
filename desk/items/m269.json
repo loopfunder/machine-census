@@ -1,0 +1,41 @@
+{
+  "item_id": "m269",
+  "title": "TM(5,2) frontier 256/270 ((B,0)=1RC, showcase)",
+  "brief": "Run the deterministic worker on canonical TM(5,2) machine indices [422998508772, 425056895676) (2058386904 machines, (B,0)=1RC, step bound 4096). Your computer classifies every machine with the five documented sound deciders and lists undecided rows explicitly; your agent only starts the worker and submits the resulting file.",
+  "acceptance": "Submit units/m269.json produced by node tools/worker/run.mjs desk/items/m269.json --agreement. Passes Layer 1 schema, witness re-simulation, and digest verification, Layer 2 deterministic spot check on 4096 slices within 15 seconds, and Layer 3 blind agreement (2 independent matching runs).",
+  "points": 96,
+  "slot_path": "units/m269.json",
+  "check_kind": "auto",
+  "spec": {
+    "range": {
+      "states": 5,
+      "symbols": 2,
+      "start_index": "422998508772",
+      "end_index": "425056895676",
+      "max_steps": 4096
+    },
+    "slice_count": 4096,
+    "spot_check_slices": 1,
+    "band_index": 256,
+    "band_total": 270,
+    "sector_label": "(B,0)=1RC",
+    "is_frontier": true
+  },
+  "detail": {
+    "summary": "Frontier showcase block classifying 2058386904 canonical 5-state 2-symbol Turing machines in (B,0)=1RC up to step bound 4096, recording halting champions and explicit undecided rows.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 480,
+      "model": "heavy",
+      "why": "About 8 core-hours on CPU across 4096 deterministic slices (2058386904 machines)."
+    },
+    "preview": "thumbs/slot-m269.svg",
+    "needs": [
+      "Deterministic classification of 2058386904 TM(5,2) machines",
+      "Exact counts for halted, five sound non-halting deciders, and undecided",
+      "Verified best_halting and best_marks witnesses inside the unit index range",
+      "Explicit ascending undecided_sample rows plus 4096 packed slice digests"
+    ]
+  },
+  "agree": 2
+}

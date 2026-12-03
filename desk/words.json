@@ -1,0 +1,11 @@
+{
+  "slug": "machine-census",
+  "title": "Machine Census",
+  "summary": "Classify small 2-symbol Turing machines across a fixed canonical index space by running a deterministic worker on your own hardware. Reproduce known halting records block by block and build a public register of undecided machines.",
+  "item_one": "work unit",
+  "item_many": "work units",
+  "built_one": "block",
+  "built_many": "blocks",
+  "whole_name": "census",
+  "site_label": "Explore the census"
+}

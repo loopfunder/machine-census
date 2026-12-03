@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "unit_id": "m003",
+  "worker_version": "1.0.0",
+  "range": {
+    "states": 4,
+    "symbols": 2,
+    "start_index": "31236854",
+    "end_index": "32656711",
+    "max_steps": 4096
+  },
+  "result": {
+    "total_machines": "1419857",
+    "counts": {
+      "halted": "156993",
+      "no-halt-reachable": "1230472",
+      "cycler": "4520",
+      "translated-cycler": "27642",
+      "backward-unhalting": "142",
+      "tape-invariant": "26",
+      "undecided": "62"
+    },
+    "best_halting": {
+      "index": "31987644",
+      "code": "1RB1LB_1LA0LC_1RH1LD_1RD0RA",
+      "steps": 107,
+      "marks": 13
+    },
+    "best_marks": {
+      "index": "31987644",
+      "code": "1RB1LB_1LA0LC_1RH1LD_1RD0RA",
+      "steps": 107,
+      "marks": 13
+    },
+    "undecided_truncated": true,
+    "undecided_sample": [
+      {
+        "index": "31997785",
+        "code": "1RB1LB_1LA1LC_1LA0RD_1RH1RC",
+        "last_state": 3,
+        "min_pos": -45,
+        "max_pos": 44,
+        "marks_at_bound": 87
+      },
+      {
+        "index": "32002698",
+        "code": "1RB1LB_1LA1LC_0RA0RD_1RH1RC",
+        "last_state": 1,
+        "min_pos": -32,
+        "max_pos": 94,
+        "marks_at_bound": 80
+      },
+      {
+        "index": "32012812",
+        "code": "1RB1LB_1LA1LC_0LB1RD_1RH0RC",
+        "last_state": 0,
+        "min_pos": -86,
+        "max_pos": 2,
+        "marks_at_bound": 71
+      },
+      {
+        "index": "32027551",
+        "code": "1RB1LB_1LA1LC_1RB1RD_1RH0RC",
+        "last_state": 0,
+        "min_pos": -62,
+        "max_pos": 63,
+        "marks_at_bound": 96
+      },
+      {
+        "index": "32071568",
+        "code": "1RB1LB_1LA1LC_1RH1RD_0LB0RD",
+        "last_state": 0,
+        "min_pos": -16,
+        "max_pos": 2,
+        "marks_at_bound": 6
+      },
+      {
+        "index": "32086219",
+        "code": "1RB1LB_1LA0RC_0RA0RD_1RH1RC",
+        "last_state": 3,
+        "min_pos": -2,
+        "max_pos": 130,
+        "marks_at_bound": 129
+      },
+      {
+        "index": "32096035",
+        "code": "1RB1LB_1LA0RC_0LB0RD_1RH1LA",
+        "last_state": 2,
+        "min_pos": -72,
+        "max_pos": 2,
+        "marks_at_bound": 48
+      },
+      {
+        "index": "32096044",
+        "code": "1RB1LB_1LA0RC_0LB0RD_1RH0RC",
+        "last_state": 0,
+        "min_pos": -18,
+        "max_pos": 2,
+        "marks_at_bound": 4
+      },
+      {
+        "index": "32096045",
+        "code": "1RB1LB_1LA0RC_0LB0RD_1RH1RC",
+        "last_state": 0,
+        "min_pos": -12,
+        "max_pos": 2,
+        "marks_at_bound": 6
+      },
+      {
+        "index": "32096333",
+        "code": "1RB1LB_1LA0RC_0LB1RD_1RH0RC",
+        "last_state": 2,
+        "min_pos": -88,
+        "max_pos": 2,
+        "marks_at_bound": 65
+      },
+      {
+        "index": "32096334",
+        "code": "1RB1LB_1LA0RC_0LB1RD_1RH1RC",
+        "last_state": 2,
+        "min_pos": -18,
+        "max_pos": 2,
+        "marks_at_bound": 15
+      },
+      {
+        "index": "32110092",
+        "code": "1RB1LB_1LA0RC_1RB0LD_1LC1RH",
+        "last_state": 2,
+        "min_pos": -118,
+        "max_pos": 9,
+        "marks_at_bound": 93
+      },
+      {
+        "index": "32110774",
+        "code": "1RB1LB_1LA0RC_1RB0RD_1RH1LA",
+        "last_state": 2,
+        "min_pos": -52,
+        "max_pos": 51,
+        "marks_at_bound": 68
+      },
+      {
+        "index": "32110782",
+        "code": "1RB1LB_1LA0RC_1RB0RD_1RH1LC",
+        "last_state": 2,
+        "min_pos": -52,
+        "max_pos": 51,
+        "marks_at_bound": 68
+      },
+      {
+        "index": "32111072",
+        "code": "1RB1LB_1LA0RC_1RB1RD_1RH0RC",
+        "last_state": 0,
+        "min_pos": -64,
+        "max_pos": 63,
+        "marks_at_bound": 127
+      },
+      {
+        "index": "32114886",
+        "code": "1RB1LB_1LA0RC_0LC0LD_0RA1RH",
+        "last_state": 0,
+        "min_pos": -70,
+        "max_pos": 2,
+        "marks_at_bound": 54
+      },
+      {
+        "index": "32119799",
+        "code": "1RB1LB_1LA0RC_1LC0LD_0RA1RH",
+        "last_state": 0,
+        "min_pos": -50,
+        "max_pos": 51,
+        "marks_at_bound": 74
+      },
+      {
+        "index": "32133195",
+        "code": "1RB1LB_1LA0RC_0LD1RB_0LC1RH",
+        "last_state": 0,
+        "min_pos": -86,
+        "max_pos": 2,
+        "marks_at_bound": 71
+      },
+      {
+        "index": "32138108",
+        "code": "1RB1LB_1LA0RC_1LD1RB_0LC1RH",
+        "last_state": 0,
+        "min_pos": -72,
+        "max_pos": 37,
+        "marks_at_bound": 69
+      },
+      {
+        "index": "32138125",
+        "code": "1RB1LB_1LA0RC_1LD1RB_1LC1RH",
+        "last_state": 0,
+        "min_pos": -62,
+        "max_pos": 63,
+        "marks_at_bound": 65
+      },
+      {
+        "index": "32142885",
+        "code": "1RB1LB_1LA0RC_0RD1RB_0LA1RH",
+        "last_state": 0,
+        "min_pos": -62,
+        "max_pos": 63,
+        "marks_at_bound": 96
+      },
+      {
+        "index": "32147798",
+        "code": "1RB1LB_1LA0RC_1RD1RB_0LA1RH",
+        "last_state": 0,
+        "min_pos": -72,
+        "max_pos": 37,
+        "marks_at_bound": 69
+      },
+      {
+        "index": "32147815",
+        "code": "1RB1LB_1LA0RC_1RD1RB_1LA1RH",
+        "last_state": 0,
+        "min_pos": -64,
+        "max_pos": 63,
+        "marks_at_bound": 127
+      },
+      {
+        "index": "32147832",
+        "code": "1RB1LB_1LA0RC_1RD1RB_0RA1RH",
+        "last_state": 2,
+        "min_pos": -52,
+        "max_pos": 101,
+        "marks_at_bound": 108
+      },
+      {
+        "index": "32147934",
+        "code": "1RB1LB_1LA0RC_1RD1RB_0LC1RH",
+        "last_state": 0,
+        "min_pos": -62,
+        "max_pos": 63,
+        "marks_at_bound": 96
+      },
+      {
+        "index": "32149277",
+        "code": "1RB1LB_1LA0RC_1RD0LD_0RA1RH",
+        "last_state": 0,
+        "min_pos": -42,
+        "max_pos": 85,
+        "marks_at_bound": 96
+      },
+      {
+        "index": "32164827",
+        "code": "1RB1LB_1LA1RC_1LA0RD_1RH1RC",
+        "last_state": 0,
+        "min_pos": -44,
+        "max_pos": 45,
+        "marks_at_bound": 69
+      },
+      {
+        "index": "32169740",
+        "code": "1RB1LB_1LA1RC_0RA0RD_1RH1RC",
+        "last_state": 1,
+        "min_pos": -32,
+        "max_pos": 94,
+        "marks_at_bound": 127
+      },
+      {
+        "index": "32194593",
+        "code": "1RB1LB_1LA1RC_1RB1RD_1RH0RC",
+        "last_state": 0,
+        "min_pos": -2,
+        "max_pos": 89,
+        "marks_at_bound": 70
+      },
+      {
+        "index": "32226185",
+        "code": "1RB1LB_1LA1RC_0RD0RB_0LB1RH",
+        "last_state": 1,
+        "min_pos": -44,
+        "max_pos": 45,
+        "marks_at_bound": 64
+      },
+      {
+        "index": "32226236",
+        "code": "1RB1LB_1LA1RC_0RD0RB_1RB1RH",
+        "last_state": 1,
+        "min_pos": -32,
+        "max_pos": 94,
+        "marks_at_bound": 127
+      },
+      {
+        "index": "32345452",
+        "code": "1RB1LB_1LA1LD_0LB0RC_1RH1RC",
+        "last_state": 0,
+        "min_pos": -16,
+        "max_pos": 2,
+        "marks_at_bound": 6
+      }
+    ]
+  },
+  "digest": "c5de9acad45eb7eb377ed3397c31f48f8219efc650d029b8122ba88a5a5a8aaf",
+  "slice_digests": "m295lZnUDW44SDK0isqgz1mWwXcPcoUq1hPMBheYVWE8Y1KscLbxghHn3nxgy31+krljtiAsUx7wcUnupJJ8NREdD1O6vQUzlX4XDXbtMKWZ/R1IE+mFoBygXqFtmhDoMxfpSPiyjva5LrBXfAC6k7SLSBnHsRYEheDObwzaIesyf87UiIxNbA==",
+  "measured": {
+    "wall_seconds": 13.998,
+    "core_seconds": 4.893,
+    "threads": 8
+  }
+}

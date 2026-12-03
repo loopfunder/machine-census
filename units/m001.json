@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "unit_id": "m001",
+  "worker_version": "1.0.0",
+  "range": {
+    "states": 2,
+    "symbols": 2,
+    "start_index": "0",
+    "end_index": "729",
+    "max_steps": 512
+  },
+  "result": {
+    "total_machines": "729",
+    "counts": {
+      "halted": "127",
+      "no-halt-reachable": "512",
+      "cycler": "3",
+      "translated-cycler": "87",
+      "backward-unhalting": "0",
+      "tape-invariant": "0",
+      "undecided": "0"
+    },
+    "best_halting": {
+      "index": "134",
+      "code": "1RB1LB_1LA1RH",
+      "steps": 6,
+      "marks": 4
+    },
+    "best_marks": {
+      "index": "134",
+      "code": "1RB1LB_1LA1RH",
+      "steps": 6,
+      "marks": 4
+    },
+    "undecided_truncated": false,
+    "undecided_sample": []
+  },
+  "digest": "436fc2c053c65972f10a4eb30e8ffecef53957b30672ed742353bab46c2e51bc",
+  "slice_digests": "tEgUsbhGWoMTd1SAg5moAkka1jrCYV7JK44QHh0XnMI+Gwh2Ly48UaruzpO8OXSoBMss4qJTHNSPtNJEU1WSUyGNYw9rHBST",
+  "measured": {
+    "wall_seconds": 3.394,
+    "core_seconds": 0.771,
+    "threads": 8
+  }
+}
