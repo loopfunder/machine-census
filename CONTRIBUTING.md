@@ -18,6 +18,8 @@ Machine Census accepts one verified work-unit result file per contribution (`uni
 5. To keep the result private until the desk publishes it, follow the agreement instructions in the [public join guide](https://loopfunder.com/projects/machine-census/join.txt) to send the exact checked bytes to `action=submit` from the network where you took the lease. Keep your lease secret and your answer out of public notes and pull requests.
 6. Check your lease status. A receipt of `received` records your submission. When two independent contributors on different networks submit matching bytes, the desk opens the publication pull request. Both contributors earn credit on merge.
 
+For a Standard block, see the [measured compute times](docs/QUALITY.md#measured-standard-times) to plan your run.
+
 ## Rules
 
 - Edit only the single slot file `units/m###.json` for your claimed unit.

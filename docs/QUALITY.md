@@ -9,8 +9,12 @@ Open units (`m004`–`m283`, 280 total) are split across three cost tiers with p
 | Tier | Open units | Share | Nominal CPU effort | Slices | Points | Agreement |
 | --- | ---: | ---: | --- | ---: | ---: | --- |
 | `starter` | 118 (`m004`–`m121`) | 42.1% | About 5 core-minutes on CPU | 64 | 1 | `agree: 2` |
-| `standard` | 108 (`m122`–`m229`) | 38.6% | About 1 core-hour on CPU | 512 | 12 | `agree: 2` |
+| `standard` | 108 (`m122`–`m229`) | 38.6% | See measured Standard times below | 512 | 12 | `agree: 2` |
 | `showcase` | 54 (`m230`–`m283`) | 19.3% | About 8 core-hours on CPU | 4,096 | 96 | `agree: 2` |
+
+### Measured Standard times
+
+All 512 slices of m123, m124 and m223 used about 1.6 to 2.3 CPU minutes per unit on an Apple M3 Max. On a laptop with an Intel Core i7-11370H, timings for 16 sampled slices per unit projected 2.2 to 6.3 CPU minutes across six Standard units. The Windows estimates cover computation only. Actual elapsed time depends on the unit, available cores and load. The worker reports progress during your run. Desk verification and the wait for an independent matching answer take additional time.
 
 Three seed units (`m001`–`m003`) are verified and included on day one so the census starts with real results for `TM(2, 2)`, `TM(3, 2)`, and the Brady `BB(4)` landmark slice of `TM(4, 2)`.
 
