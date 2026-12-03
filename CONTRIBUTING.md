@@ -15,7 +15,8 @@ Machine Census accepts one verified work-unit result file per contribution (`uni
    ```bash
    node tools/desk-check/local.mjs units/m004.json
    ```
-5. Submit the file to the desk. If opening a pull request via a desk lease, place only the public `lease_ref` on the `Lease:` line in the pull request description, never a secret lease string.
+5. To keep the result private until the desk publishes it, follow the agreement instructions in the [public join guide](https://loopfunder.com/projects/machine-census/join.txt) to send the exact checked bytes to `action=submit` from the network where you took the lease. Keep your lease secret and your answer out of public notes and pull requests.
+6. Check your lease status. A receipt of `received` records your submission. When two independent contributors on different networks submit matching bytes, the desk opens the publication pull request. Both contributors earn credit on merge.
 
 ## Rules
 
